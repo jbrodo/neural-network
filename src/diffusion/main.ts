@@ -6,6 +6,7 @@ import { MultiChart } from '../viz/multiChart';
 import { Ema } from '../deep/loop';
 import { TARGETS, type TargetName } from '../gan/model';
 import { Diffusion, makeSchedule, noisy, type Schedule } from './ddpm';
+import { SANS } from '../ui/fonts';
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 const state = { target: 'anello' as TargetName, T: 50, hidden: 64, lr: 0.003, batch: 128, speed: 'normale', seed: 1 };
@@ -178,7 +179,7 @@ function drawReverse(): void {
   if (P) dots(revCtx, P, N_POINTS, 'rgba(214,39,40,0.75)');
   if (!P) {
     revCtx.fillStyle = '#888';
-    revCtx.font = '13px system-ui';
+    revCtx.font = `13px ${SANS}`;
     revCtx.textAlign = 'center';
     revCtx.fillText('Premi «Genera dal rumore»', SIZE / 2, SIZE / 2);
   }

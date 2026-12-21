@@ -12,6 +12,7 @@ import { BoundaryView } from '../viz/boundary';
 import { DOMAIN, generate, type Dataset, type DatasetName } from '../data/datasets';
 import { RegModel } from '../optim/regularization';
 import { fitTemperature, reliability, softmaxT, type Reliability } from './calib';
+import { SANS } from '../ui/fonts';
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
@@ -133,7 +134,7 @@ function drawReliability(ctx: CanvasRenderingContext2D, r: Reliability | null, c
   const S = REL - L - R;
   const px = (v: number) => L + v * S;
   const py = (v: number) => T + (1 - v) * (REL - T - B);
-  ctx.font = '10px system-ui';
+  ctx.font = `10px ${SANS}`;
   ctx.fillStyle = '#888';
   ctx.strokeStyle = 'rgba(0,0,0,0.08)';
   ctx.textAlign = 'right';
@@ -176,7 +177,7 @@ function drawReliability(ctx: CanvasRenderingContext2D, r: Reliability | null, c
   if (r) {
     ctx.fillStyle = '#222';
     ctx.textAlign = 'left';
-    ctx.font = '600 11px system-ui';
+    ctx.font = `600 11px ${SANS}`;
     ctx.fillText(`ECE ${pct(r.ece)}`, L + 6, T + 10);
   }
 }
@@ -200,7 +201,7 @@ function drawHist(): void {
   const L = 10;
   const B = 24;
   const W = (HW - 2 * L) / BINS;
-  ctx.font = '10px system-ui';
+  ctx.font = `10px ${SANS}`;
   ctx.fillStyle = '#888';
   ctx.textAlign = 'center';
   [0, 0.25, 0.5, 0.75, 1].forEach((v) => ctx.fillText(`${v * 100}%`, L + v * (HW - 2 * L), HH - 8));

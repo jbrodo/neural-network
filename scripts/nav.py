@@ -1,4 +1,4 @@
-"""Rigenera il menu <nav class="tabs"> in tutte le pagine HTML."""
+"""Rigenera il menu <nav class="tabs"> e il piè di pagina in tutte le pagine HTML."""
 import re, pathlib
 PAGES = [
     ('index.html', 'Percorso'),
@@ -25,12 +25,21 @@ PAGES = [
     ('diffusion.html', 'Diffusione'),
     ('rl.html', 'Reinforcement learning'),
 ]
+# Pagine senza una voce nel menu
+EXTRA = ['privacy.html', 'licenze.html']
+FOOTER = (
+    '<footer class="site-footer"><span>Progetto didattico senza scopo di lucro</span>'
+    '<a href="./privacy.html">Privacy e cookie</a><a href="./licenze.html">Licenze</a>'
+    '<a href="https://github.com/jbrodo/neural-network">Codice sorgente</a></footer>'
+)
 root = pathlib.Path(__file__).resolve().parent.parent
-for page, _ in PAGES:
+for page in [p for p, _ in PAGES] + EXTRA:
     f = root / page
     if not f.exists():
         continue
     links = ''.join(f'<a href="./{p}"{" class=\"active\"" if p == page else ""}>{label}</a>' for p, label in PAGES)
     s = f.read_text()
     s = re.sub(r'<nav class="tabs">.*?</nav>', f'<nav class="tabs">{links}</nav>', s, flags=re.S)
+    s = re.sub(r'\s*<footer class="site-footer">.*?</footer>', '', s, flags=re.S)
+    s = re.sub(r'\n\s*<script type="module"', lambda m: f'\n\n    {FOOTER}{m.group(0)}', s, count=1)
     f.write_text(s)

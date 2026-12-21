@@ -9,6 +9,7 @@ import { PROVERBI } from '../text/corpus';
 import { encode, showChar } from '../text/data';
 import { CharRNN, type RnnConfig } from './model';
 import type { FromRnnWorker, RnnParams, ToRnnWorker } from './protocol';
+import { MONO, SANS } from '../ui/fonts';
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 
@@ -143,7 +144,7 @@ function drawTimeline(): void {
   const ctx = setupCanvas(timeline, width, height);
   ctx.setTransform(timeline.width / width, 0, 0, timeline.height / height, 0, 0);
   ctx.clearRect(0, 0, width, height);
-  ctx.font = '12px system-ui';
+  ctx.font = `12px ${SANS}`;
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#666';
   ctx.textAlign = 'left';
@@ -154,7 +155,7 @@ function drawTimeline(): void {
   for (let t = 0; t < n; t++) {
     const x = LABEL_W + t * CELL;
     ctx.fillStyle = '#222';
-    ctx.font = '13px ui-monospace, monospace';
+    ctx.font = `13px ${MONO}`;
     ctx.fillText(showChar(vocab[probe.xs[t]]), x + CELL / 2, top / 2);
     const h = rnn.hs[t + 1];
     for (let j = 0; j < H; j++) {
@@ -206,7 +207,7 @@ function drawGrads(norms: number[]): void {
   ctx.clearRect(0, 0, width, height);
   const DECADES = 6;
   const ref = norms[n - 1] || 1;
-  ctx.font = '11px system-ui';
+  ctx.font = `11px ${SANS}`;
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'right';
   for (let d = 0; d <= DECADES; d += 2) {
@@ -228,7 +229,7 @@ function drawGrads(norms: number[]): void {
     ctx.fillStyle = r > 1.0001 ? '#c0392b' : '#2b7bb9';
     ctx.fillRect(x + 2, plotH + 4 - h, CELL - 5, h);
     ctx.fillStyle = '#222';
-    ctx.font = '13px ui-monospace, monospace';
+    ctx.font = `13px ${MONO}`;
     ctx.fillText(showChar(vocab[probe.xs[t]]), x + CELL / 2, plotH + 16);
   }
 }

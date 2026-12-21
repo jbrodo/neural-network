@@ -11,6 +11,7 @@ import { LossChart } from '../viz/lossChart';
 import { NEG_CSS, POS_CSS } from '../viz/colors';
 import { setupCanvas } from '../viz/heatmap';
 import type { SnapshotMessage } from '../train/protocol';
+import { SANS } from '../ui/fonts';
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 const G = 40;
@@ -164,7 +165,7 @@ function draw(): void {
   ctx.lineTo(px(0), H);
   ctx.stroke();
   ctx.fillStyle = 'rgba(0,0,0,0.45)';
-  ctx.font = `${10 * dpr}px system-ui`;
+  ctx.font = `${10 * dpr}px ${SANS}`;
   ctx.fillText('−1', 3 * dpr, py(0) - 3 * dpr);
   ctx.fillText('1', W - 9 * dpr, py(0) - 3 * dpr);
   ctx.fillText('1', px(0) + 3 * dpr, py(1) + 4 * dpr);

@@ -8,6 +8,7 @@ import { DOMAIN, generate, type Dataset, type DatasetName } from '../data/datase
 import { RegModel, type RegSettings } from '../optim/regularization';
 import { snapshot, load } from '../deep/core';
 import { EarlyStopper, foldOf, foldSplit, meanStd, subset } from './experiments';
+import { SANS } from '../ui/fonts';
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 const pct = (v: number) => `${(v * 100).toFixed(0)}%`;
@@ -278,7 +279,7 @@ function cxDrawChart(): void {
   const hi = 0.55;
   const px = (i: number) => L + ((i + 0.5) / SIZES.length) * (CX_W - L - R);
   const py = (v: number) => T + (1 - v / hi) * (CX_H - T - B);
-  ctx.font = '11px system-ui';
+  ctx.font = `11px ${SANS}`;
   ctx.strokeStyle = 'rgba(0,0,0,0.08)';
   ctx.fillStyle = '#888';
   ctx.textAlign = 'right';
@@ -438,7 +439,7 @@ function kfRender(): void {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   // Ordina i punti per parte, così le parti si vedono come blocchi.
   const order = Array.from({ length: n }, (_, i) => i).sort((a, b) => folds[a] - folds[b] || a - b);
-  ctx.font = '11px system-ui';
+  ctx.font = `11px ${SANS}`;
   ctx.textBaseline = 'middle';
   for (let f = 0; f < kf.k; f++) {
     const y = 4 + f * (rowH + 3);

@@ -6,6 +6,7 @@ import { diverging } from '../viz/colors';
 import { MultiChart } from '../viz/multiChart';
 import { ACTION_NAMES, ACTIONS, GridWorld } from './env';
 import { NetAgent, TableAgent, chooseAction, type Agent, type QParams } from './agents';
+import { SANS } from '../ui/fonts';
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 
@@ -130,7 +131,7 @@ function draw(): void {
     }
     ctx.fillRect(x + 1, y + 1, CELL - 2, CELL - 2);
     ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px system-ui';
+    ctx.font = `bold 13px ${SANS}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     if (c === 'goal') ctx.fillText('+1', x + CELL / 2, y + CELL / 2);
@@ -138,7 +139,7 @@ function draw(): void {
     if (c === 'wall' || env.isTerminal(s)) continue;
     if (c === 'start') {
       ctx.fillStyle = '#222';
-      ctx.font = '10px system-ui';
+      ctx.font = `10px ${SANS}`;
       ctx.fillText('S', x + 8, y + 10);
     }
     // freccia dell'azione migliore
