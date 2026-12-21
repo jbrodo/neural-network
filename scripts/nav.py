@@ -28,7 +28,7 @@ PAGES = [
 # Pagine senza una voce nel menu
 EXTRA = ['privacy.html', 'licenze.html']
 FOOTER = (
-    '<footer class="site-footer"><span>Progetto didattico senza scopo di lucro</span>'
+    '<footer class="site-footer"><span>Progetto didattico e dimostrativo, senza scopo di lucro</span>'
     '<a href="./privacy.html">Privacy e cookie</a><a href="./licenze.html">Licenze</a>'
     '<a href="https://github.com/jbrodo/neural-network">Codice sorgente</a></footer>'
 )
