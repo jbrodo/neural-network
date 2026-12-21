@@ -55,6 +55,17 @@ body {
   max-width: 1320px;
 }
 
+/* I campi e il codice non ereditano il font della pagina: senza questo userebbero quello di sistema. */
+input,
+select,
+option,
+textarea {
+  font-family: inherit;
+}
+code {
+  font-family: var(--mono);
+}
+
 header h1 {
   margin: 0 0 4px;
   font-size: 22px;
