@@ -1,14 +1,13 @@
 import '../style.css';
 import { CHAPTERS } from './lessons';
+import { loadDone, saveDone } from './progress';
 
-const KEY = 'percorso-fatte';
-const done = new Set<string>(JSON.parse(localStorage.getItem(KEY) ?? '[]') as string[]);
+const done = loadDone();
 const total = CHAPTERS.reduce((s, c) => s + c.lessons.length, 0);
 
 function updateProgress(): void {
   document.querySelector('#progress-text')!.textContent = `${done.size} di ${total} lezioni fatte`;
   document.querySelector<HTMLDivElement>('#progress-fill')!.style.width = `${(done.size / total) * 100}%`;
-  localStorage.setItem(KEY, JSON.stringify([...done]));
 }
 
 const el = (tag: string, cls: string, text = ''): HTMLElement => {
@@ -52,6 +51,7 @@ CHAPTERS.forEach((chapter, ci) => {
       else done.delete(lesson.id);
       card.classList.toggle('done', cb.checked);
       updateProgress();
+      saveDone(done);
     };
     label.append(cb, ' Fatta');
     foot.append(link, label);

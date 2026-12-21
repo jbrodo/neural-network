@@ -1,0 +1,8 @@
+MNIST, database di cifre scritte a mano.
+Copyright (c) 1998 Yann LeCun e Corinna Cortes.
+Licenza: Creative Commons Attribution-ShareAlike 3.0
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Modifiche: questa cartella contiene un sottoinsieme delle immagini originali
+(15.000 di addestramento e 5.000 di test), nel formato IDX originale compresso.
+Il sottoinsieme resta sotto la stessa licenza CC BY-SA 3.0.

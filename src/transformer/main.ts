@@ -9,6 +9,7 @@ import { PROVERBI } from '../text/corpus';
 import { encode, showChar } from '../text/data';
 import { TinyGPT, type GptConfig } from './model';
 import type { FromGptWorker, GptParams, ToGptWorker } from './protocol';
+import { MONO } from '../ui/fonts';
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 
@@ -218,7 +219,7 @@ function renderAttention(ctxIdx: number[]): void {
     const ctx = setupCanvas(canvas, size, size);
     ctx.setTransform(canvas.width / size, 0, 0, canvas.height / size, 0, 0);
     ctx.clearRect(0, 0, size, size);
-    ctx.font = '9px ui-monospace, monospace';
+    ctx.font = `9px ${MONO}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#555';

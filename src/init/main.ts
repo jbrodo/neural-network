@@ -5,6 +5,7 @@ import { setupCanvas } from '../viz/heatmap';
 import { MultiChart } from '../viz/multiChart';
 import { generate } from '../data/datasets';
 import { ACTS, DeepNet, INITS, type ActName, type InitName } from './deepnet';
+import { SANS } from '../ui/fonts';
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 
@@ -131,7 +132,7 @@ function drawAct(): void {
   };
   curve(f, '#2b7bb9', []);
   curve(df, '#e07a3f', [5, 4]);
-  ctx.font = '12px system-ui';
+  ctx.font = `12px ${SANS}`;
   ctx.fillStyle = '#2b7bb9';
   ctx.fillText(`${label}(z)`, 8, 16);
   ctx.fillStyle = '#e07a3f';
@@ -158,7 +159,7 @@ function drawGrads(norms: number[]): void {
   const L = 40;
   const B = 18;
   const py = (v: number) => 6 + (1 - (v - bottom) / (top - bottom)) * (H - B - 6);
-  ctx.font = '11px system-ui';
+  ctx.font = `11px ${SANS}`;
   ctx.textAlign = 'right';
   ctx.textBaseline = 'middle';
   const step = Math.max(1, Math.ceil((top - bottom) / 5));

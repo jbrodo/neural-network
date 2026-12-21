@@ -1,5 +1,6 @@
 import uPlot from 'uplot';
 import 'uplot/dist/uPlot.min.css';
+import { SANS } from '../ui/fonts';
 
 const MAX_POINTS = 1500;
 
@@ -23,8 +24,8 @@ export class LossChart {
         cursor: { drag: { x: false, y: false } },
         scales: { x: { time: false } },
         axes: [
-          { label: 'epoca', size: 34, labelSize: 14, font: '11px system-ui', labelFont: '11px system-ui' },
-          { size: 40, font: '11px system-ui' },
+          { label: 'epoca', size: 34, labelSize: 14, font: `11px ${SANS}`, labelFont: `11px ${SANS}` },
+          { size: 48, font: `11px ${SANS}` },
         ],
         series: [
           { label: 'epoca', value: (_u, v) => (v == null ? '–' : v.toFixed(1)) },

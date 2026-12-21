@@ -19,7 +19,7 @@ npm run fashion  # (facoltativo) riscarica Fashion-MNIST; es. `npm run fashion -
 
 ## Pubblicazione su GitHub Pages
 
-Il workflow `.github/workflows/pages.yml` costruisce e pubblica l'app a ogni push su `main`. Va attivato una volta in **Settings → Pages → Build and deployment → Source: GitHub Actions**. Per un repo privato GitHub Pages richiede un piano a pagamento (Pro, Team o Enterprise); altrimenti il repo deve essere pubblico. L'app usa percorsi relativi (`base: './'` in `vite.config.ts`), quindi funziona anche sotto `https://<utente>.github.io/neural-network-/`.
+Il workflow `.github/workflows/pages.yml` costruisce e pubblica l'app a ogni push su `main`. Va attivato una volta in **Settings → Pages → Build and deployment → Source: GitHub Actions**. Per un repo privato GitHub Pages richiede un piano a pagamento (Pro, Team o Enterprise); altrimenti il repo deve essere pubblico. L'app usa percorsi relativi (`base: './'` in `vite.config.ts`), quindi funziona anche sotto `https://<utente>.github.io/<repository>/`.
 
 ## Cosa si vede
 
@@ -132,3 +132,14 @@ Quattro pagine che usano un piccolo framework scritto da zero in `src/deep` (par
 
 L'allenamento gira in un Web Worker per non bloccare la pagina. Circa 30 volte al secondo il worker esegue alcuni passi di discesa del gradiente, valuta la rete su una griglia 48 × 48 del piano e invia pesi, metriche e uscite dei neuroni. La pagina disegna sempre l'ultima istantanea ricevuta con `requestAnimationFrame`.
 
+## Privacy, cookie e font
+
+Il sito non usa cookie e non carica nulla da terzi. L'unico dato salvato è l'elenco delle lezioni fatte, in `localStorage` e solo dopo che si segna una lezione (`src/course/progress.ts`). L'informativa è in `privacy.html`: va aggiornata prima di aggiungere statistiche, contenuti esterni o un altro hosting.
+
+I font (Inter e JetBrains Mono) sono in `src/fonts`. La build aggiunge a ogni pagina una Content Security Policy (`vite.config.ts`) che blocca le richieste verso altri domini.
+
+Menu e piè di pagina si rigenerano in tutte le pagine con `python3 scripts/nav.py`.
+
+## Licenza
+
+Codice e lezioni: [MIT](LICENSE). Dati, font e librerie mantengono la propria licenza: MNIST è CC BY-SA 3.0, Fashion-MNIST MIT, Iris CC BY 4.0, i font SIL OFL 1.1. L'elenco è in `licenze.html`; dopo aver cambiato le dipendenze, `npm run licenze` rigenera `public/licenze-terze-parti.txt`.

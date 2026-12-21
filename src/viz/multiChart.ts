@@ -1,4 +1,5 @@
 import { setupCanvas } from './heatmap';
+import { SANS } from '../ui/fonts';
 
 export interface Series {
   label: string;
@@ -97,7 +98,7 @@ export class MultiChart {
         hi = Math.max(hi, tf(v));
       }
     });
-    ctx.font = '11px system-ui';
+    ctx.font = `11px ${SANS}`;
     ctx.fillStyle = '#888';
     ctx.strokeStyle = 'rgba(0,0,0,0.08)';
     if (!Number.isFinite(lo)) {

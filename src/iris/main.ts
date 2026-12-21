@@ -12,6 +12,7 @@ import { normalizer } from '../viz/colors';
 import { paintGrid, setupCanvas } from '../viz/heatmap';
 import type { SnapshotMessage } from '../train/protocol';
 import { FEATURES, IRIS, SPECIES } from './data';
+import { SANS } from '../ui/fonts';
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 const G = 40;
@@ -277,7 +278,7 @@ function drawPlot(grid: Float32Array, nHidden: number): void {
   // Griglia ogni centimetro
   pctx.strokeStyle = 'rgba(0,0,0,0.08)';
   pctx.fillStyle = 'rgba(0,0,0,0.45)';
-  pctx.font = `${10 * dpr}px system-ui`;
+  pctx.font = `${10 * dpr}px ${SANS}`;
   pctx.lineWidth = dpr;
   for (let v = Math.ceil(range[fx][0]); v <= range[fx][1]; v++) {
     pctx.beginPath();

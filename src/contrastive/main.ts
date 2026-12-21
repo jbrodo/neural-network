@@ -7,6 +7,7 @@ import { paintDigit } from '../mnist/draw';
 import { pca2 } from '../gnn/gcn';
 import { augment, PIXELS } from './simclr';
 import type { ContrastiveSettings, FromContrastiveWorker, ToContrastiveWorker } from './protocol';
+import { SANS } from '../ui/fonts';
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 const DATASETS = {
@@ -142,7 +143,7 @@ function drawSpace(): void {
   spCtx.fillRect(0, 0, SP, SP);
   if (!coords || !testLabels) {
     spCtx.fillStyle = '#888';
-    spCtx.font = '13px system-ui';
+    spCtx.font = `13px ${SANS}`;
     spCtx.textAlign = 'center';
     spCtx.fillText('In attesa della rete…', SP / 2, SP / 2);
     return;

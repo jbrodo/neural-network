@@ -1,7 +1,32 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { fileURLToPath } from 'node:url';
 
+/**
+ * Il browser rifiuta tutto ciò che non arriva dal sito stesso: niente script, font o richieste
+ * di terzi, nemmeno per errore. Solo nella build, perché il server di sviluppo usa script inline.
+ * `unsafe-inline` per gli stili serve a lil-gui e agli attributi style; `data:` alle sue icone.
+ */
+const CSP = [
+  "default-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
+  "img-src 'self' data: blob:",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join('; ');
+
+const privacyHeaders: Plugin = {
+  name: 'privacy-headers',
+  apply: 'build',
+  transformIndexHtml: () => [
+    { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: CSP }, injectTo: 'head-prepend' },
+    { tag: 'meta', attrs: { name: 'referrer', content: 'no-referrer' }, injectTo: 'head-prepend' },
+  ],
+};
+
 export default defineConfig({
+  plugins: [privacyHeaders],
   base: './',
   worker: { format: 'es' },
   build: {
@@ -29,6 +54,8 @@ export default defineConfig({
         bpe: fileURLToPath(new URL('./bpe.html', import.meta.url)),
         contrastive: fileURLToPath(new URL('./contrastive.html', import.meta.url)),
         interp: fileURLToPath(new URL('./interp.html', import.meta.url)),
+        privacy: fileURLToPath(new URL('./privacy.html', import.meta.url)),
+        licenze: fileURLToPath(new URL('./licenze.html', import.meta.url)),
         transformer: fileURLToPath(new URL('./transformer.html', import.meta.url)),
       },
     },

@@ -5,6 +5,7 @@ import { setupCanvas } from '../viz/heatmap';
 import { diverging } from '../viz/colors';
 import { MultiChart } from '../viz/multiChart';
 import { Gan, TARGETS, type GanParams, type TargetName } from './model';
+import { SANS } from '../ui/fonts';
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 
@@ -156,7 +157,7 @@ function drawNoise(): void {
   panel(0, 200, 2.4, gridZ);
   panel(220, 200, DOMAIN, gridZ.map((z) => Array.from(gan.generate(z)) as [number, number]));
   ctx.fillStyle = '#666';
-  ctx.font = '11px system-ui';
+  ctx.font = `11px ${SANS}`;
   ctx.fillText('rumore z', 6, 14);
   ctx.fillText('G(z)', 226, 14);
 }

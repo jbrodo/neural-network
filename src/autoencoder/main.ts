@@ -9,6 +9,7 @@ import { DrawPad, paintDigit } from '../mnist/draw';
 import { PIXELS } from '../mnist/data';
 import { Autoencoder, type AeConfig } from './model';
 import type { AeParams, FromAeWorker, ToAeWorker } from './protocol';
+import { SANS } from '../ui/fonts';
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 
@@ -210,7 +211,7 @@ function drawLatent(): void {
     ctx.globalAlpha = 1;
   } else {
     ctx.fillStyle = '#888';
-    ctx.font = '13px system-ui';
+    ctx.font = `13px ${SANS}`;
     ctx.textAlign = 'center';
     ctx.fillText('I punti compaiono dopo la prima valutazione', LATENT_PX / 2, LATENT_PX / 2);
   }

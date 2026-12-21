@@ -1,6 +1,7 @@
 {
   "name": "neural-network-viz",
   "private": true,
+  "license": "MIT",
   "version": "0.1.0",
   "type": "module",
   "scripts": {
@@ -10,7 +11,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "mnist": "node scripts/prepare-mnist.mjs",
-    "fashion": "node scripts/prepare-mnist.mjs fashion"
+    "fashion": "node scripts/prepare-mnist.mjs fashion",
+    "licenze": "node scripts/licenze.mjs"
   },
   "devDependencies": {
     "@types/d3": "^7.4.3",
