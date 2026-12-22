@@ -8,22 +8,48 @@
   <body class="course-page">
     <header>
       <nav class="tabs"><a href="./index.html" class="active">Percorso</a><a href="./piano.html">Piano 2D</a><a href="./regression.html">Curva (regressione)</a><a href="./iris.html">Fiori (Iris)</a><a href="./init.html">Inizializzazione</a><a href="./optimizers.html">Ottimizzatori</a><a href="./mnist.html">Cifre (MNIST)</a><a href="./fashion.html">Moda (Fashion-MNIST)</a><a href="./cnn.html">CNN (filtri)</a><a href="./saliency.html">Salienza</a><a href="./interp.html">Interpretabilità</a><a href="./autoencoder.html">Autoencoder</a><a href="./contrastive.html">Contrastivo</a><a href="./validation.html">Validazione</a><a href="./adversarial.html">Adversarial</a><a href="./calibration.html">Calibrazione</a><a href="./rnn.html">RNN (sequenze)</a><a href="./bpe.html">Token (BPE)</a><a href="./transformer.html">Transformer</a><a href="./gnn.html">GNN (grafi)</a><a href="./gan.html">GAN</a><a href="./diffusion.html">Diffusione</a><a href="./rl.html">Reinforcement learning</a></nav>
-      <h1>Reti neurali in tempo reale</h1>
-      <p>Un percorso in ventiquattro lezioni, dal singolo neurone ai transformer, ai modelli di diffusione e al reinforcement learning, passando per come si valuta una rete e quanto ci si può fidare. Ogni lezione apre una pagina interattiva in cui la rete si allena davanti a te, nel browser, senza nulla da installare. Tutto è scritto da zero, senza librerie di machine learning, così ogni numero che vedi è calcolato dal codice della pagina.</p>
+      <div class="course-hero">
+        <div class="hero-copy">
+          <h1>Reti neurali.<br><span>In tempo reale.</span></h1>
+          <p>Dal singolo neurone ai transformer e alla diffusione. Esplora 24 lezioni interattive e guarda come le reti imparano, direttamente nel browser.</p>
+          <p class="hero-note">Tutto scritto da zero, senza librerie di machine learning.</p>
+          <div class="hero-actions">
+            <a class="hero-cta" id="resume-lesson" href="./piano.html">Inizia il percorso</a>
+            <a class="hero-secondary" href="#chapters">Sfoglia le lezioni ↓</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <canvas id="hero-network" width="520" height="340" aria-hidden="true"></canvas>
+          <span class="hero-visual-caption">Schema di una rete neurale</span>
+        </div>
+      </div>
     </header>
 
-    <section class="panel course-progress">
+    <section class="panel course-progress" aria-label="I tuoi progressi">
       <div>
-        <b id="progress-text">0 di 24 lezioni fatte</b>
-        <div class="progress-bar"><div id="progress-fill"></div></div>
+        <b id="progress-text" aria-live="polite">0 di 24 lezioni fatte</b>
+        <div class="progress-bar" role="progressbar" aria-label="Lezioni completate" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><div id="progress-fill"></div></div>
       </div>
-      <p class="hint" style="min-height: 0">Segna le lezioni completate: il segno resta salvato in questo browser. Per ogni lezione: leggi cosa imparerai, apri la pagina, prova gli esercizi e verifica con la domanda finale.</p>
+      <p class="hint">Segna le lezioni completate: il progresso resta su questo browser. Leggi, sperimenta e verifica con la domanda finale.</p>
     </section>
 
+    <section class="course-browser" aria-label="Filtri delle lezioni">
+      <div class="course-heading">
+        <h2>Esplora il percorso</h2>
+        <p id="results-count" aria-live="polite"></p>
+      </div>
+      <div class="course-filters">
+        <label class="search-field"><span>Cerca una lezione</span><input id="lesson-search" type="search" placeholder="Es. transformer, neuroni…"></label>
+        <label>Capitolo<select id="chapter-filter"><option value="all">Tutti i capitoli</option></select></label>
+        <label>Stato<select id="status-filter"><option value="all">Tutte le lezioni</option><option value="todo">Da completare</option><option value="done">Completate</option></select></label>
+      </div>
+    </section>
     <div id="chapters"></div>
+    <p id="no-results" class="panel" hidden>Nessuna lezione corrisponde ai filtri. Prova a modificare la ricerca.</p>
 
     <footer class="site-footer"><span>Progetto didattico e dimostrativo, senza scopo di lucro</span><a href="./privacy.html">Privacy e cookie</a><a href="./licenze.html">Licenze</a><a href="https://github.com/jbrodo/neural-network">Codice sorgente</a></footer>
 
+    <script type="module" src="/src/ui/shell.ts"></script>
     <script type="module" src="/src/course/main.ts"></script>
   </body>
 </html>
