@@ -4,7 +4,9 @@ Una rete neurale scritta da zero in TypeScript, che si allena nel browser mentre
 
 Progetto didattico: niente librerie di machine learning, così ogni passo (forward, backpropagation, discesa del gradiente) è leggibile nel codice.
 
-La pagina iniziale (`index.html`) è un **percorso guidato** in sedici lezioni e cinque capitoli (le basi, allenare bene, immagini, sequenze e linguaggio, generare e agire): ogni lezione spiega cosa si impara, rimanda alla pagina interattiva, propone esercizi e una domanda di verifica con risposta; le lezioni fatte si segnano e restano salvate nel browser (le lezioni sono in `src/course/lessons.ts`). Le pagine sono: **Piano 2D** (`piano.html`), **Curva** (`regression.html`), **Fiori (Iris)** (`iris.html`), **Inizializzazione** (`init.html`), **Ottimizzatori** (`optimizers.html`), **Cifre (MNIST)** (`mnist.html`), **Moda (Fashion-MNIST)** (`fashion.html`), **CNN**, **Salienza** (`saliency.html`), **Autoencoder**, **RNN**, **Transformer**, **GAN** (`gan.html`) e **Reinforcement learning** (`rl.html`).
+La pagina iniziale (`index.html`) è un **percorso guidato** in 24 lezioni e sei capitoli: ogni lezione spiega cosa si impara, rimanda al laboratorio interattivo, propone esercizi e una domanda di verifica con risposta. Ricerca e filtri aiutano a trovare le lezioni; il progresso e il collegamento per riprendere il percorso si aggiornano quando si segnano le lezioni fatte. Il progresso resta salvato solo nel browser (`src/course/lessons.ts`, `src/course/progress.ts`).
+
+Il sistema visivo Neural Lab è condiviso dai laboratori: navigazione compatta, superfici chiare per le visualizzazioni scientifiche, schede responsive e hero schematico animato in Canvas. Motion (entrypoint `motion/mini`) anima l'ingresso delle schede, senza React o CDN; le animazioni rispettano `prefers-reduced-motion`.
 
 ## Avvio
 
